@@ -16,11 +16,6 @@ Auf dem **Proxmox-Host als root** ausführen (nicht im Container):
 bash -c "$(wget -qLO - https://raw.githubusercontent.com/HatchetMan111/KleinanzeigenAPI-Proxmox/main/install/kleinanzeigen-api.sh)"
 ```
 
-> Voraussetzung: Dieses Repo muss als `HatchetMan111/KleinanzeigenAPI-Proxmox`
-> auf GitHub liegen (siehe „Repo anlegen" unten), sonst läuft der Einzeiler
-> nicht. Alternativ das Skript lokal ausführen: `bash install/kleinanzeigen-api.sh`
-> nach einem Checkout.
-
 Der Installer erstellt einen unprivilegierten Docker-LXC
 (`nesting=1,keyctl=1`, Debian 13), klont das Upstream-Repo nach
 `/opt/kleinanzeigen-api`, startet es per `docker compose` (Port 8000,
@@ -108,20 +103,6 @@ ausgelegt), sonst drosselt Kleinanzeigen die Heim-IP.
   hält bis zu 20 Browser-Kontexte (konfiguriert 10 parallel).
 - **HTTP 429/500 von Kleinanzeigen:** Weniger pollen, `page_count` senken,
   Pausen einlegen. Nicht die Zahl der Suchen gleichzeitig hochdrehen.
-
-## Repo anlegen (für den Einzeiler)
-
-```sh
-cd KleinanzeigenAPI-Proxmox
-git init -b main
-git add -A && git commit -m "🛒 Kleinanzeigen-API Proxmox-Installer"
-# neues leeres Repo HatchetMan111/KleinanzeigenAPI-Proxmox auf GitHub anlegen, dann:
-git remote add origin git@github.com:HatchetMan111/KleinanzeigenAPI-Proxmox.git
-git push -u origin main
-```
-
-Danach funktioniert die Einzeiler-URL oben. Push nur per SSH (wie bei den
-anderen Repos).
 
 ## Tests
 
